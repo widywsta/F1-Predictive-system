@@ -131,15 +131,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     `;
                     strategiesList.appendChild(li);
                 });
-
-                // document.getElementById("soft_tyre_res_km").innerText = `${Math.round(data.tyre_laps.SOFT * data.lap_len)} км`;
-                // document.getElementById("soft_tyre_res_laps").innerText = `${data.tyre_laps.SOFT} кругов`;
                 
-                // document.getElementById("medium_tyre_res_km").innerText = `${Math.round(data.tyre_laps.MEDIUM * data.lap_len)} км`;
-                // document.getElementById("medium_tyre_res_laps").innerText = `${data.tyre_laps.MEDIUM} кругов`;
-                
-                // document.getElementById("hard_tyre_res_km").innerText = `${Math.round(data.tyre_laps.HARD * data.lap_len)} км`;
-                // document.getElementById("hard_tyre_res_laps").innerText = `${data.tyre_laps.HARD} кругов`;
             } else {
                 alert("Ошибка бэкенда: " + data.message);
             }

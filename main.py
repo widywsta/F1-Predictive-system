@@ -3,11 +3,7 @@ import socketserver
 import json
 import urllib.parse
 import webbrowser
-import sys
-import os
-
-from backend.predict import race_strategy, track_lengths
-
+import backend.predict as predict
 
 PORT = 8080
 
@@ -21,8 +17,6 @@ class F1StrategyHandler(http.server.SimpleHTTPRequestHandler):
             safety = int(params.get('safety', [2])[0])
             
             try:
-                import backend.predict as predict
-                
                 top_strats, tyre_laps = predict.race_strategy(track, safety)
 
                 response_data = {

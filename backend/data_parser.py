@@ -2,7 +2,6 @@ import pandas as pd
 import os
 
 def parser():
-    
     backend_dir = os.path.dirname(os.path.abspath(__file__))
     
     current_dir = os.path.dirname(backend_dir)

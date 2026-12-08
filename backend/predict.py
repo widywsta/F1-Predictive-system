@@ -1,6 +1,6 @@
-import os
 import pandas as pd
 from .data_parser import parser
+from .combinations import final_combinations
 
 
 track_lengths = {
@@ -31,125 +31,9 @@ track_lengths = {
 }
 
 
-strategy_vars = {
-('HARD', 'MEDIUM'),
-('HARD', 'SOFT'),
-('MEDIUM', 'HARD'),
-('MEDIUM', 'SOFT'),
-('SOFT', 'HARD'),
-('SOFT', 'MEDIUM'),
-('HARD', 'HARD', 'MEDIUM'),
-('HARD', 'HARD', 'SOFT'),
-('HARD', 'MEDIUM', 'HARD'),
-('HARD', 'MEDIUM', 'MEDIUM'),
-('HARD', 'MEDIUM', 'SOFT'),
-('HARD', 'SOFT', 'HARD'),
-('HARD', 'SOFT', 'MEDIUM'),
-('HARD', 'SOFT', 'SOFT'),
-('MEDIUM', 'HARD', 'HARD'),
-('MEDIUM', 'HARD', 'MEDIUM'),
-('MEDIUM', 'HARD', 'SOFT'),
-('MEDIUM', 'MEDIUM', 'HARD'),
-('MEDIUM', 'MEDIUM', 'SOFT'),
-('MEDIUM', 'SOFT', 'HARD'),
-('MEDIUM', 'SOFT', 'MEDIUM'),
-('MEDIUM', 'SOFT', 'SOFT'),
-('SOFT', 'HARD', 'HARD'),
-('SOFT', 'HARD', 'MEDIUM'),
-('SOFT', 'HARD', 'SOFT'),
-('SOFT', 'MEDIUM', 'HARD'),
-('SOFT', 'MEDIUM', 'MEDIUM'),
-('SOFT', 'MEDIUM', 'SOFT'),
-('SOFT', 'SOFT', 'HARD'),
-('SOFT', 'SOFT', 'MEDIUM'),
-('HARD', 'HARD', 'HARD', 'MEDIUM'),
-('HARD', 'HARD', 'HARD', 'SOFT'),
-('HARD', 'HARD', 'MEDIUM', 'HARD'),
-('HARD', 'HARD', 'MEDIUM', 'MEDIUM'),
-('HARD', 'HARD', 'MEDIUM', 'SOFT'),
-('HARD', 'HARD', 'SOFT', 'HARD'),
-('HARD', 'HARD', 'SOFT', 'MEDIUM'),
-('HARD', 'HARD', 'SOFT', 'SOFT'),
-('HARD', 'MEDIUM', 'HARD', 'HARD'),
-('HARD', 'MEDIUM', 'HARD', 'MEDIUM'),
-('HARD', 'MEDIUM', 'HARD', 'SOFT'),
-('HARD', 'MEDIUM', 'MEDIUM', 'HARD'),
-('HARD', 'MEDIUM', 'MEDIUM', 'MEDIUM'),
-('HARD', 'MEDIUM', 'MEDIUM', 'SOFT'),
-('HARD', 'MEDIUM', 'SOFT', 'HARD'),
-('HARD', 'MEDIUM', 'SOFT', 'MEDIUM'),
-('HARD', 'MEDIUM', 'SOFT', 'SOFT'),
-('HARD', 'SOFT', 'HARD', 'HARD'),
-('HARD', 'SOFT', 'HARD', 'MEDIUM'),
-('HARD', 'SOFT', 'HARD', 'SOFT'),
-('HARD', 'SOFT', 'MEDIUM', 'HARD'),
-('HARD', 'SOFT', 'MEDIUM', 'MEDIUM'),
-('HARD', 'SOFT', 'MEDIUM', 'SOFT'),
-('HARD', 'SOFT', 'SOFT', 'HARD'),
-('HARD', 'SOFT', 'SOFT', 'MEDIUM'),
-('HARD', 'SOFT', 'SOFT', 'SOFT'),
-('MEDIUM', 'HARD', 'HARD', 'HARD'),
-('MEDIUM', 'HARD', 'HARD', 'MEDIUM'),
-('MEDIUM', 'HARD', 'HARD', 'SOFT'),
-('MEDIUM', 'HARD', 'MEDIUM', 'HARD'),
-('MEDIUM', 'HARD', 'MEDIUM', 'MEDIUM'),
-('MEDIUM', 'HARD', 'MEDIUM', 'SOFT'),
-('MEDIUM', 'HARD', 'SOFT', 'HARD'),
-('MEDIUM', 'HARD', 'SOFT', 'MEDIUM'),
-('MEDIUM', 'HARD', 'SOFT', 'SOFT'),
-('MEDIUM', 'MEDIUM', 'HARD', 'HARD'),
-('MEDIUM', 'MEDIUM', 'HARD', 'MEDIUM'),
-('MEDIUM', 'MEDIUM', 'HARD', 'SOFT'),
-('MEDIUM', 'MEDIUM', 'MEDIUM', 'HARD'),
-('MEDIUM', 'MEDIUM', 'MEDIUM', 'SOFT'),
-('MEDIUM', 'MEDIUM', 'SOFT', 'HARD'),
-('MEDIUM', 'MEDIUM', 'SOFT', 'MEDIUM'),
-('MEDIUM', 'MEDIUM', 'SOFT', 'SOFT'),
-('MEDIUM', 'SOFT', 'HARD', 'HARD'),
-('MEDIUM', 'SOFT', 'HARD', 'MEDIUM'),
-('MEDIUM', 'SOFT', 'HARD', 'SOFT'),
-('MEDIUM', 'SOFT', 'MEDIUM', 'HARD'),
-('MEDIUM', 'SOFT', 'MEDIUM', 'MEDIUM'),
-('MEDIUM', 'SOFT', 'MEDIUM', 'SOFT'),
-('MEDIUM', 'SOFT', 'SOFT', 'HARD'),
-('MEDIUM', 'SOFT', 'SOFT', 'MEDIUM'),
-('MEDIUM', 'SOFT', 'SOFT', 'SOFT'),
-('SOFT', 'HARD', 'HARD', 'HARD'),
-('SOFT', 'HARD', 'HARD', 'MEDIUM'),
-('SOFT', 'HARD', 'HARD', 'SOFT'),
-('SOFT', 'HARD', 'MEDIUM', 'HARD'),
-('SOFT', 'HARD', 'MEDIUM', 'MEDIUM'),
-('SOFT', 'HARD', 'MEDIUM', 'SOFT'),
-('SOFT', 'HARD', 'SOFT', 'HARD'),
-('SOFT', 'HARD', 'SOFT', 'MEDIUM'),
-('SOFT', 'HARD', 'SOFT', 'SOFT'),
-('SOFT', 'MEDIUM', 'HARD', 'HARD'),
-('SOFT', 'MEDIUM', 'HARD', 'MEDIUM'),
-('SOFT', 'MEDIUM', 'HARD', 'SOFT'),
-('SOFT', 'MEDIUM', 'MEDIUM', 'HARD'),
-('SOFT', 'MEDIUM', 'MEDIUM', 'MEDIUM'),
-('SOFT', 'MEDIUM', 'MEDIUM', 'SOFT'),
-('SOFT', 'MEDIUM', 'SOFT', 'HARD'),
-('SOFT', 'MEDIUM', 'SOFT', 'MEDIUM'),
-('SOFT', 'MEDIUM', 'SOFT', 'SOFT'),
-('SOFT', 'SOFT', 'HARD', 'HARD'),
-('SOFT', 'SOFT', 'HARD', 'MEDIUM'),
-('SOFT', 'SOFT', 'HARD', 'SOFT'),
-('SOFT', 'SOFT', 'MEDIUM', 'HARD'),
-('SOFT', 'SOFT', 'MEDIUM', 'MEDIUM'),
-('SOFT', 'SOFT', 'MEDIUM', 'SOFT'),
-('SOFT', 'SOFT', 'SOFT', 'HARD'),
-('SOFT', 'SOFT', 'SOFT', 'MEDIUM'),
-}
-
+strategy_vars = final_combinations
 
 df = parser()
-
-# user_track = input('Enter the grand-prix ')
-# user_tyre = input('Enter the compound ')
-
-# all_df = df[df['compound'] == user_tyre]
-# track_df = df[(df['compound'] == user_tyre) & (df['name'] == user_track)]
 
 def mileage(current_df):
     if current_df.empty:
@@ -204,23 +88,10 @@ def mileage(current_df):
     return float(clean_cliff.iloc[:, 0].mean())
 
 
-# all_mileage_km = round(mileage(all_df))
-# all_mileage_lap = round(mileage(all_df)/track_lengths[user_track]['len'])
-# track_mileage_km = round(mileage(track_df))
-# track_mileage_lap = round(mileage(track_df)/track_lengths[user_track]['len'])
-
-# print(f'Average mileage of your stint for all tracks: {all_mileage_km} km = {all_mileage_lap} laps')
-# print(f'Average mileage of your stint for only your track: {track_mileage_km} km = {track_mileage_lap} laps')
-
-
-
-
 
 def race_strategy(track_name, safety_reserve):
     lap_len = track_lengths[track_name]['len']
     lap_num = track_lengths[track_name]['laps']
-    
-    # safety_reserve = int(input("Enter the number if safe (reserve) laps for a stint from 0 (very risky) to 3 (very safe)"))
 
     soft_df = df[(df["compound"] == "SOFT") & (df["name"] == track_name)]
     medium_df = df[(df["compound"] == "MEDIUM") & (df["name"] == track_name)]
@@ -294,22 +165,4 @@ def race_strategy(track_name, safety_reserve):
             
     top_strategies = sorted(strategies, key=lambda x: (len(x['pits']), -x['safety']))
 
-    # print(f"\n --- ТОП ОПТИМАЛЬНЫХ СТРАТЕГИЙ ДЛЯ {track_name.upper()} ---")
-    # if not top_strategies:
-    #     print('Found no strategies for these conditions and settings')
-    #     return
-    
-    # for idx, strategy in enumerate(top_strategies, 1):
-    #     chain_text = " -> ".join(strategy["chain"])
-    #     pit_strings = [f"Lap {p} (pit-window: {p-3} - {p+2})" for p in strategy["pits"]]
-    #     pit_info = " , ".join(pit_strings) if pit_strings else "No pitstops till the checked flag"
-
-    #     print(f"\n{idx}. {chain_text}")
-    #     print(f"   Pitstop windows: {pit_info}")
-
-    #     if "safety" in strategy:
-    #         print(f"   Safety index: +{strategy['safety']} laps in reserve")
-
     return top_strategies, tyre_average_laps
-
-# race_strategy(user_track)                
